@@ -314,8 +314,6 @@ MarkdownReporter(stream: PrintStream)
 
 The Zeppelin reporter can be used to show the results in a [Zeppelin](https://zeppelin.incubator.apache.org/) notebook note. Make sure to use exactly one `ZeppelinReporter` instance per note.
 
-![image](https://cloud.githubusercontent.com/assets/3427394/14220631/a1deaa02-f861-11e5-85c5-30912492e15d.png)
-
 ### Log4j Reporter
 
 The log4j reporter is more sophisticated. It serializes all available information about the check, the constraints and the results into a JSON string and logs it to the specified logger using the specified level.
