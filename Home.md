@@ -1,6 +1,6 @@
-# Drunken Data Quality (DDQ)
+# Data Minded: Wharlord
 
-The core concepts in DDQ are *checks*, *constraints*, *reporters* and the *runner*. 
+The core concepts in Wharlord are *checks*, *constraints*, *reporters* and the *runner*. 
 
 A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
 
@@ -316,28 +316,13 @@ The Zeppelin reporter can be used to show the results in a [Zeppelin](https://ze
 
 ![image](https://cloud.githubusercontent.com/assets/3427394/14220631/a1deaa02-f861-11e5-85c5-30912492e15d.png)
 
-If you are using `%pyspark`, you need to pass the `ZeppelinContext` (`z`) to the `ZeppelinReporter`. Example:
-
-```python
-%pyspark
-from pyddq.core import Check
-from pyddq.reporters import ZeppelinReporter
-
-df = sqlContext.createDataFrame([(1, "a"), (1, None), (3, "c")])
-check = Check(df)
-reporter = ZeppelinReporter(z)
-check.hasUniqueKey("_1", "_2").isNeverNull("_1").run([reporter])
-```
-
 ### Log4j Reporter
 
 The log4j reporter is more sophisticated. It serializes all available information about the check, the constraints and the results into a JSON string and logs it to the specified logger using the specified level.
 
 ```scala
 Log4jReporter(
-  logger: Logger = org.apache.log4j.Logger.getLogger("DDQ"), 
+  logger: Logger = org.apache.log4j.Logger.getLogger("Wharlord"), 
   logLevel: Level = org.apache.log4j.Level.INFO
 )
 ```
-
-If you want to collect, parse, evaluate and visualize the results, the ELK stack might be a good fit. Please refer to the [reporting showcase](https://github.com/FRosner/drunken-data-quality/wiki/Reporting-Showcase) for an example setup.
